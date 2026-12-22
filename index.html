@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>डिजिटल लाइब्रेरी सूचना केंद्र</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        nav {
+            background-color: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #1abc9c;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .search-box {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .search-box input {
+            width: 70%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .card {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        .status-available {
+            color: green;
+            font-weight: bold;
+        }
+        .status-issued {
+            color: red;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>सेंट्रल डिजिटल लाइब्रेरी</h1>
+        <p>ज्ञान का भंडार - ऑनलाइन सूचना एवं पुस्तक सूची</p>
+    </header>
+
+    <nav>
+        <a href="#books">पुस्तक सूची</a>
+        <a href="#timings">समय और नियम</a>
+        <a href="#contact">संपर्क करें</a>
+    </nav>
+
+    <div class="container">
+        <!-- सर्च सेक्शन -->
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="searchBooks()" placeholder="किताब का नाम या लेखक सर्च करें...">
+        </div>
+
+        <!-- किताबों की जानकारी -->
+        <div class="card" id="books">
+            <h2>उपलब्ध पुस्तकों की जानकारी</h2>
+            <table id="bookTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>पुस्तक का नाम</th>
+                        <th>लेखक (Author)</th>
+                        <th>श्रेणी</th>
+                        <th>स्थिति (Status)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>101</td>
+                        <td>गोदान (Godan)</td>
+                        <td>मुंशी प्रेमचंद</td>
+                        <td>साहित्य</td>
+                        <td class="status-available">उपलब्ध (Available)</td>
+                    </tr>
+                    <tr>
+                        <td>102</td>
+                        <td>Wings of Fire</td>
+                        <td>डॉ. ए.पी.जे. अब्दुल कलाम</td>
+                        <td>जीवनी</td>
+                        <td class="status-issued">जारी की गई (Issued)</td>
+                    </tr>
+                    <tr>
+                        <td>103</td>
+                        <td>Clean Code</td>
+                        <td>Robert C. Martin</td>
+                        <td>कंप्यूटर साइंस</td>
+                        <td class="status-available">उपलब्ध (Available)</td>
+                    </tr>
+                    <tr>
+                        <td>104</td>
+                        <td>भारत की खोज</td>
+                        <td>जवाहरलाल नेहरू</td>
+                        <td>इतिहास</td>
+                        <td class="status-available">उपलब्ध (Available)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- लाइब्रेरी नियम और समय -->
+        <div class="card" id="timings">
+            <h2>लाइब्रेरी का समय और मुख्य नियम</h2>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>खुलने का समय:</strong> सोमवार से शनिवार (सुबह 9:00 बजे से शाम 7:00 बजे तक)</li>
+                <li><strong>अवकाश:</strong> रविवार और राष्ट्रीय अवकाश के दिन बंद।</li>
+                <li><strong>सदस्यता:</strong> एक सदस्य अधिकतम 2 किताबें 14 दिनों के लिए जारी करवा सकता है।</li>
+                <li><strong>अनुशासन:</strong> लाइब्रेरी परिसर में शांति बनाए रखें और मोबाइल साइलेंट पर रखें।</li>
+            </ul>
+        </div>
+
+        <!-- संपर्क जानकारी -->
+        <div class="card" id="contact">
+            <h2>संपर्क सूत्र</h2>
+            <p><strong>पता:</strong> मेन रोड, सेक्टर 18, नोएडा, उत्तर प्रदेश</p>
+            <p><strong>ईमेल:</strong> info@https://example.com</p>
+            <p><strong>फ़ोन:</strong> +91 98765 43210</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 सेंट्रल डिजिटल लाइब्रेरी। सर्वाधिकार सुरक्षित।</p>
+    </footer>
+
+    <!-- लाइव सर्च के लिए JavaScript -->
+    <script>
+        function searchBooks() {
+            let input = document.getElementById("searchInput").value.toUpperCase();
+            let table = document.getElementById("bookTable");
+            let tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                let tdTitle = tr[i].getElementsByTagName("td")[1];
+                let tdAuthor = tr[i].getElementsByTagName("td")[2];
+                if (tdTitle || tdAuthor) {
+                    let titleText = tdTitle.textContent || tdTitle.innerText;
+                    let authorText = tdAuthor.textContent || tdAuthor.innerText;
+                    if (titleText.toUpperCase().indexOf(input) > -1 || authorText.toUpperCase().indexOf(input) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
